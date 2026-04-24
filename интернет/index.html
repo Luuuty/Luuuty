@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow - Система управления задачами</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Курсовой проект</p>
+        <h1>Система управления задачами</h1>
+        <p class="hero-text">
+          Удобный сайт для добавления задач, контроля дедлайнов, изменения статусов и быстрого поиска.
+        </p>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-label">Всего задач</span>
+          <strong id="totalCount">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">В работе</span>
+          <strong id="progressCount">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Готово</span>
+          <strong id="doneCount">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Просрочено</span>
+          <strong id="overdueCount">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel form-panel">
+        <div class="panel-head">
+          <h2 id="formTitle">Новая задача</h2>
+          <p id="formHint">Заполни форму, и задача сразу появится в списке.</p>
+        </div>
+
+        <form id="taskForm" class="task-form">
+          <input id="editTaskId" type="hidden">
+
+          <label>
+            <span>Название</span>
+            <input id="title" name="title" type="text" placeholder="Например: Подготовить презентацию" required>
+          </label>
+
+          <label>
+            <span>Описание</span>
+            <textarea id="description" name="description" rows="4" placeholder="Краткое описание задачи" required></textarea>
+          </label>
+
+          <div class="form-grid">
+            <label>
+              <span>Приоритет</span>
+              <select id="priority" name="priority">
+                <option value="Низкий">Низкий</option>
+                <option value="Средний" selected>Средний</option>
+                <option value="Высокий">Высокий</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Дедлайн</span>
+              <input id="deadline" name="deadline" type="date" required>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button id="submitBtn" class="primary-btn" type="submit">Добавить задачу</button>
+            <button id="cancelEditBtn" class="ghost-btn hidden" type="button">Отменить редактирование</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel list-panel">
+        <div class="panel-head panel-head-row">
+          <div>
+            <h2>Список задач</h2>
+            <p id="taskSummary">Пока задач нет.</p>
+          </div>
+          <div class="top-actions">
+            <button id="clearDoneBtn" class="ghost-btn" type="button">Удалить готовые</button>
+            <button id="clearAllBtn" class="ghost-btn danger-soft" type="button">Очистить всё</button>
+          </div>
+        </div>
+
+        <div class="filters">
+          <label class="filter-control">
+            <span>Поиск</span>
+            <input id="searchInput" type="text" placeholder="Искать по названию или описанию">
+          </label>
+
+          <label class="filter-control">
+            <span>Статус</span>
+            <select id="statusFilter">
+              <option value="Все">Все</option>
+              <option value="Новая">Новая</option>
+              <option value="В работе">В работе</option>
+              <option value="Готово">Готово</option>
+            </select>
+          </label>
+
+          <label class="filter-control">
+            <span>Приоритет</span>
+            <select id="priorityFilter">
+              <option value="Все">Все</option>
+              <option value="Низкий">Низкий</option>
+              <option value="Средний">Средний</option>
+              <option value="Высокий">Высокий</option>
+            </select>
+          </label>
+
+          <label class="filter-control">
+            <span>Сортировка</span>
+            <select id="sortFilter">
+              <option value="newest">Сначала новые</option>
+              <option value="deadline">По дедлайну</option>
+              <option value="priority">По приоритету</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="taskList" class="task-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <template id="taskTemplate">
+    <article class="task-card">
+      <div class="task-top">
+        <div>
+          <span class="task-id"></span>
+          <h3 class="task-title"></h3>
+        </div>
+        <span class="priority-badge"></span>
+      </div>
+
+      <p class="task-description"></p>
+
+      <div class="task-meta">
+        <span class="deadline-chip"></span>
+        <span class="status-chip"></span>
+      </div>
+
+      <div class="task-actions">
+        <select class="status-select">
+          <option value="Новая">Новая</option>
+          <option value="В работе">В работе</option>
+          <option value="Готово">Готово</option>
+        </select>
+        <button class="edit-btn" type="button">Редактировать</button>
+        <button class="delete-btn" type="button">Удалить</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
